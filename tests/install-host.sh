@@ -11,7 +11,7 @@ $repositories = [];
 foreach (["platform-audit-ui", "platform-audit-database", "platform-contracts", "platform-foundation", "platform-hook-contracts", "ui-shell"] as $name) {
     $repositories[] = [
         "type" => "path",
-        "url" => dirname($root)."/".$name,
+        "url" => $name === "platform-audit-ui" ? $root : $argv[2]."/".$name,
         "options" => ["versions" => ["vnrlabs/".$name => "1.x-dev"]],
     ];
 }
@@ -24,7 +24,7 @@ echo json_encode([
     "minimum-stability" => "dev",
     "prefer-stable" => true,
 ], JSON_THROW_ON_ERROR);
-' "$package_dir" > composer.json
+' "$package_dir" "${BEEHIVE_TEST_DEPENDENCIES:?Run composer --working-dir=tests/ci test or point BEEHIVE_TEST_DEPENDENCIES to staged checkouts}" > composer.json
 composer install --no-interaction --no-progress
 mkdir -p app bootstrap/cache config resources/views/vendor/platform-audit-ui storage/framework/views
 vendor/bin/phpunit --fail-on-risky --bootstrap vendor/autoload.php "$package_dir/tests"
