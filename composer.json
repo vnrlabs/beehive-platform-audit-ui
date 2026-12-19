@@ -1,0 +1,33 @@
+{
+    "name": "vnrlabs/platform-audit-ui",
+    "description": "Protected audit history for the Beehive administration shell.",
+    "type": "library",
+    "license": "MIT",
+    "require": {
+        "laravel/framework": "^13.0",
+        "php": "~8.5.0",
+        "vnrlabs/platform-audit-database": "^1.0",
+        "vnrlabs/platform-contracts": "^1.0",
+        "vnrlabs/platform-foundation": "^1.0",
+        "vnrlabs/platform-hook-contracts": "^1.0",
+        "vnrlabs/ui-shell": "^1.0"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^12.5.12"
+    },
+    "autoload": {
+        "psr-4": {
+            "VnrLabs\\Beehive\\PlatformAuditUi\\": "src/"
+        }
+    },
+    "scripts": {
+        "test": "sh tests/install-host.sh"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "VnrLabs\\Beehive\\PlatformAuditUi\\AuditUiServiceProvider"
+            ]
+        }
+    }
+}
