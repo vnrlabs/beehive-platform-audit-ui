@@ -350,7 +350,7 @@ final class AuditUiHistoryTest extends TestCase
                     $query->where('tenant_id', 'tenant-a')->where('subject_id', 'scope-subject');
                 }
             });
-            $migration = require dirname(__DIR__, 2).'/platform-audit-database/database/migrations/2026_12_11_000000_create_platform_audit_entries.php';
+            $migration = require \Composer\InstalledVersions::getInstallPath('vnrlabs/platform-audit-database').'/database/migrations/2026_12_11_000000_create_platform_audit_entries.php';
             $migration->up();
             $test($app);
         } finally {
