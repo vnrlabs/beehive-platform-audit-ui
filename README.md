@@ -65,11 +65,11 @@ Run the following from this package directory:
 
 ```sh
 composer validate --strict --no-check-lock
-composer --working-dir=tests/ci test
+composer test
 ```
 
 The test command installs a clean Laravel host with the required packages. It exercises the browser routes, scope and publisher grants, view and configuration overrides, and optional extension seams with contract fixtures. Actual optional package composition is tracked by [BRD-14].
 
 ## Standalone CI
 
-Run `composer --working-dir=tests/ci test` with PHP 8.5, Git and Composer. The test fixture fetches the pinned standalone dependencies into a temporary directory. Development aliases exist only in the clean consumer fixture. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.
+Run `composer test` with PHP 8.5 and Composer. The fixture installs Platform Audit UI from the checkout and resolves its dependencies from default Packagist. See [migration provenance](MIGRATION_PROVENANCE.md) for the original source revision.

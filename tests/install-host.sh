@@ -7,24 +7,18 @@ cd "$host_dir"
 php -r '
 $root = $argv[1];
 $manifest = json_decode(file_get_contents($root."/composer.json"), true, flags: JSON_THROW_ON_ERROR);
-$repositories = [];
-foreach (["platform-audit-ui", "platform-audit-database", "platform-contracts", "platform-foundation", "platform-hook-contracts", "ui-shell"] as $name) {
-    $repositories[] = [
-        "type" => "path",
-        "url" => $name === "platform-audit-ui" ? $root : $argv[2]."/".$name,
-        "options" => ["versions" => ["vnrlabs/".$name => "1.x-dev"]],
-    ];
-}
 echo json_encode([
     "name" => "example/platform-audit-ui-host",
-    "repositories" => $repositories,
-    "require" => ["laravel/framework" => "^13.0", "vnrlabs/platform-audit-ui" => "^1.0"],
+    "repositories" => [[
+        "type" => "path",
+        "url" => $root,
+        "options" => ["versions" => ["vnrlabs/platform-audit-ui" => "1.x-dev"]],
+    ]],
+    "require" => ["laravel/framework" => "^13.0", "vnrlabs/platform-audit-ui" => "1.x-dev"],
     "require-dev" => $manifest["require-dev"],
     "autoload" => ["psr-4" => ["App\\" => "app/"]],
-    "minimum-stability" => "dev",
-    "prefer-stable" => true,
 ], JSON_THROW_ON_ERROR);
-' "$package_dir" "${BEEHIVE_TEST_DEPENDENCIES:?Run composer --working-dir=tests/ci test or point BEEHIVE_TEST_DEPENDENCIES to staged checkouts}" > composer.json
+' "$package_dir" > composer.json
 composer install --no-interaction --no-progress
 mkdir -p app bootstrap/cache config resources/views/vendor/platform-audit-ui storage/framework/views
 vendor/bin/phpunit --fail-on-risky --bootstrap vendor/autoload.php "$package_dir/tests"
